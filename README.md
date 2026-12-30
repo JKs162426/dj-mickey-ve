@@ -11,4 +11,4 @@ Plain HTML, CSS and JavaScript. There is no build step: open `public/index.html`
 | `public/og.jpg` | Preview image when the link is shared |
 | `public/favicon.svg` | Tab icon |
 
-**Pending:** WhatsApp number and Facebook page link.
+Contact is through his Facebook page (Messenger): https://www.facebook.com/DjMickeyDeAnaco/

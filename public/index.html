@@ -201,7 +201,7 @@ footer b{color:var(--muted)}
       </a>
     </div>
     <div class="stats">
-      <div class="stat"><b>29<em>K</em></b><span>seguidores en Facebook</span></div>
+      <div class="stat"><b>32<em>K</em></b><span>seguidores en Facebook</span></div>
       <div class="stat"><b>6</b><span>estilos en un solo set</span></div>
       <div class="stat"><b>100<em>%</em></b><span>crossover para tu fiesta</span></div>
     </div>
@@ -271,7 +271,7 @@ footer b{color:var(--muted)}
         </ol>
         <div class="quote-box">
           <h3>Prepara tu mensaje</h3>
-          <p>Llena esto y copia el mensaje listo para enviárselo por Facebook.</p>
+          <p>Llena esto y envíalo por Messenger, el chat de Facebook. El mensaje también se copia, por si tienes que pegarlo.</p>
           <div class="two">
             <div class="field">
               <label for="f-evento">Tipo de evento</label>
@@ -301,7 +301,8 @@ footer b{color:var(--muted)}
           </div>
           <div class="msg-preview" id="msgPreview" aria-live="polite"></div>
           <div class="copy-row">
-            <button class="btn btn-pink" id="copyBtn" type="button">Copiar mensaje</button>
+            <a class="btn btn-pink" id="msgBtn" href="https://m.me/DjMickeyDeAnaco" target="_blank" rel="noopener">Enviar por Messenger</a>
+            <button class="btn btn-ghost" id="copyBtn" type="button">Copiar mensaje</button>
             <span class="copy-status" id="copyStatus" role="status"></span>
           </div>
         </div>
@@ -329,7 +330,7 @@ footer b{color:var(--muted)}
       <div class="faq">
         <details>
           <summary>¿Cómo cotizo mi fecha?</summary>
-          <p>Prepara tu mensaje en la sección «Cotiza tu fecha» y envíaselo por Facebook. La cotización depende de la fecha, el lugar y las horas de fiesta.</p>
+          <p>Prepara tu mensaje en la sección «Cotiza tu fecha» y envíaselo por Messenger, el chat de Facebook. La cotización depende de la fecha, el lugar y las horas de fiesta.</p>
         </details>
         <details>
           <summary>¿Qué estilos mezcla?</summary>
@@ -355,9 +356,10 @@ footer b{color:var(--muted)}
     <div class="wrap">
       <p class="kicker">Contacto directo</p>
       <h2 class="display">¿Listo para<br>la rumba?</h2>
-      <p class="sub">Consíguelo en Facebook y YouTube.</p>
+      <p class="sub">Escríbele por Facebook y aparta tu fecha.</p>
       <div class="contact-btns">
-        <a class="btn btn-pink" href="https://www.facebook.com/reel/1964447640830395/" target="_blank" rel="noopener">Ver en Facebook</a>
+        <a class="btn btn-pink" href="https://m.me/DjMickeyDeAnaco" target="_blank" rel="noopener">Escríbele por Messenger</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/DjMickeyDeAnaco/" target="_blank" rel="noopener">Ver su Facebook</a>
         <a class="btn btn-ghost" href="https://www.youtube.com/@DjMickeyDeAnaco" target="_blank" rel="noopener">Mixes en YouTube</a>
       </div>
     </div>
@@ -411,6 +413,7 @@ footer b{color:var(--muted)}
   }
   function render(){
     preview.textContent = mensaje(); status.textContent = "";
+    document.getElementById("msgBtn").href = "https://m.me/DjMickeyDeAnaco?text=" + encodeURIComponent(mensaje());
   }
   [evento, fecha, lugar, estilo].forEach(function(el){
     el.addEventListener("input", render);
@@ -418,9 +421,9 @@ footer b{color:var(--muted)}
   });
   render();
 
-  document.getElementById("copyBtn").addEventListener("click", function(){
+  function copiar(){
     var texto = mensaje();
-    function ok(){ status.textContent = "¡Mensaje copiado! Pégalo donde le escribas."; }
+    function ok(){ status.textContent = "¡Mensaje copiado! Pégalo en el chat si no aparece escrito."; }
     function fallback(){
       var ta = document.createElement("textarea");
       ta.value = texto; ta.style.position = "fixed"; ta.style.opacity = "0";
@@ -432,7 +435,9 @@ footer b{color:var(--muted)}
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(texto).then(ok, fallback);
     } else { fallback(); }
-  });
+  }
+  document.getElementById("copyBtn").addEventListener("click", copiar);
+  document.getElementById("msgBtn").addEventListener("click", copiar);
 })();
 </script>
 </body>
